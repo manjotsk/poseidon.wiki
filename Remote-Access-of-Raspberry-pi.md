@@ -20,3 +20,28 @@ wins support = yes` <br/>
 	guest ok = yes <br/>
  	writable = yes <br/>
 7. restart samba <br/> `pi@raspberrypi:~ $ sudo /etc/init.d/samba restart`
+NOTE: If Errors occures, Simple replact the config by following.
+	[global] <br/>
+	workgroup = POSEIDON <br/>
+	netbios name = Raspi3 <br/>
+	server string = RasPi-Fileserver <br/>
+	dns proxy = no <br/>
+	log file = /var/log/samba.log.%m <br/>
+	max log size = 1000 <br/>
+	syslog = 0 <br/>
+	panic action = /usr/share/samba/panic-action %d <br/>
+	security = user <br/>
+	encrypt passwords = true <br/>
+	passdb backend = smbpasswd <br/>
+	smb passwd file = /etc/samba/passwd.smb <br/>
+	map to guest = Bad User <br/>
+	guest account = nobody <br/>
+	
+	[project] <br/>
+	path = /home/pi/share <br/>
+	comment = HardDisk 500GB <br/>
+	browseable = yes <br/>
+	force create mode = 666 <br/>
+	force directory mode = 777 <br/>
+	read only = no <br/>
+	guest ok = yes <br/>
