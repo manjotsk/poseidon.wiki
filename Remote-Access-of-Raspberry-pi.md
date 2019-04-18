@@ -45,3 +45,5 @@ NOTE: If Errors occures, Simple replact the config by following.
 	force directory mode = 777 <br/>
 	read only = no <br/>
 	guest ok = yes <br/>
+8. curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
+sudo apt-get install -y nodejs
